@@ -12,17 +12,20 @@ running = True
 
 #   Jugador
 player_pos = pygame.Vector2(100,100)
-player_vel = 10
-player_tam = 10
+player_vel = 100
+player_tam = 50
 
-#   Limita el framerate y lo vuelve deltatime
-dt = clock.tick(60) / 1000
+def dibujar_jugador():
+    pygame.draw.rect(screen, "red", (player_pos.x, player_pos.y, player_tam, player_tam))
 
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+    #   Limita el framerate y lo vuelve deltatime
+    dt = clock.tick(60) / 1000
 
     #   Inputs
     teclado = pygame.key.get_pressed()
@@ -43,15 +46,15 @@ while running:
     player_pos += direccion * player_vel * dt
 
     #   Limitacion de la pantalla
-    player_pos.x = max(player_tam, min(player_pos.x, screen.get_width() - player_tam))
-    player_pos.y = max(player_tam, min(player_pos.y, screen.get_height() - player_tam))
+    player_pos.x = max(0, min(player_pos.x, screen.get_width() - player_tam))
+    player_pos.y = max(0, min(player_pos.y, screen.get_height() - player_tam))
 
     #   Background
     screen.fill("blue")
 
-    #   Dibujo de un circulo
-    pygame.draw.circle(screen, "red", player_pos, player_tam)
-    
+    #   Dibuja al jugador
+    dibujar_jugador()
+
     #   Limpia la superficie en cada frame
     pygame.display.flip()
 
