@@ -6,19 +6,25 @@ ALTO = 600
 
 #   Init
 pygame.init()
-screen = pygame.display.set_mode((ALTO, ALTO))
+screen = pygame.display.set_mode((ANCHO, ALTO))
 clock = pygame.time.Clock()
 running = True
+
+#   Jugador
+player_pos = pygame.Vector2(100,100)
+player_vel = 10
+
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
+    #   Background
     screen.fill("blue")
 
     #   Dibujo de un circulo
-    pygame.draw.circle(screen, "red", (200,200), 40)
+    pygame.draw.circle(screen, "red", player_pos, 40)
     
     #   Limpia la superficie en cada frame
     pygame.display.flip()
