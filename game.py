@@ -1,6 +1,6 @@
 import pygame
 
-#   Variables globales
+#   Constantes
 ANCHO = 800
 ALTO = 600
 
