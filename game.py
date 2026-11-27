@@ -42,6 +42,10 @@ while running:
     
     player_pos += direccion * player_vel * dt
 
+    #   Limitacion de la pantalla
+    player_pos.x = max(player_tam, min(player_pos.x, screen.get_width() - player_tam))
+    player_pos.y = max(player_tam, min(player_pos.y, screen.get_height() - player_tam))
+
     #   Background
     screen.fill("blue")
 
