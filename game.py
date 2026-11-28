@@ -46,6 +46,9 @@ def mover_jugador(dt):
     player_pos.x = max(0, min(player_pos.x, screen.get_width() - player_tam))
     player_pos.y = max(0, min(player_pos.y, screen.get_height() - player_tam))
 
+def act_juego():
+    mover_jugador(dt)
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -55,7 +58,7 @@ while running:
     dt = clock.tick(60) / 1000
 
     #   Inputs
-    mover_jugador(dt)
+    act_juego()
     
 
     #   Background
