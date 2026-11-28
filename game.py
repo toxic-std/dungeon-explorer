@@ -10,6 +10,7 @@ screen = pygame.display.set_mode((ANCHO, ALTO))
 clock = pygame.time.Clock()
 running = True
 
+
 #   Jugador
 player_pos = pygame.Vector2(100,100)
 player_vel = 100
@@ -46,8 +47,21 @@ def mover_jugador(dt):
     player_pos.x = max(0, min(player_pos.x, screen.get_width() - player_tam))
     player_pos.y = max(0, min(player_pos.y, screen.get_height() - player_tam))
 
-def act_juego():
+#   funcion que actualiza todo lo correspondiente a juego
+#   Jugador, enemigos, etc
+def act_juego(dt):
     mover_jugador(dt)
+
+def dibujar_juego():
+
+    #   Background
+    screen.fill("blue")
+
+    dibujar_jugador()
+
+    #   Limpia la superficie en cada frame
+    pygame.display.flip()
+
 
 while running:
     for event in pygame.event.get():
@@ -58,19 +72,10 @@ while running:
     dt = clock.tick(60) / 1000
 
     #   Inputs
-    act_juego()
-    
+    act_juego(dt)
 
-    #   Background
-    screen.fill("blue")
-
-    #   Dibuja al jugador
-    dibujar_jugador()
-
-    #   Limpia la superficie en cada frame
-    pygame.display.flip()
-
-    
+    #   Dibujar
+    dibujar_juego()
 
 pygame.quit()
 
