@@ -18,16 +18,7 @@ player_tam = 50
 def dibujar_jugador():
     pygame.draw.rect(screen, "red", (player_pos.x, player_pos.y, player_tam, player_tam))
 
-
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-
-    #   Limita el framerate y lo vuelve deltatime
-    dt = clock.tick(60) / 1000
-
-    #   Inputs
+def obtener_direccion():
     teclado = pygame.key.get_pressed()
     direccion = pygame.Vector2(0,0)
 
@@ -42,12 +33,30 @@ while running:
 
     if direccion.length() > 0:
         direccion = direccion.normalize()
-    
+
+    return direccion
+
+def mover_jugador(dt):
+    global player_pos
+
+    direccion = obtener_direccion()
     player_pos += direccion * player_vel * dt
 
     #   Limitacion de la pantalla
     player_pos.x = max(0, min(player_pos.x, screen.get_width() - player_tam))
     player_pos.y = max(0, min(player_pos.y, screen.get_height() - player_tam))
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    #   Limita el framerate y lo vuelve deltatime
+    dt = clock.tick(60) / 1000
+
+    #   Inputs
+    mover_jugador(dt)
+    
 
     #   Background
     screen.fill("blue")
